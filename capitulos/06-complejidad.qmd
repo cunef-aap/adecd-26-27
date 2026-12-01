@@ -583,8 +583,9 @@ varianza.
 En un punto $x_0$, la respuesta de una observación nueva es $Y=\model(x_0)+\varepsilon$, con
 $\model(x_0)=1$ y un ruido $\varepsilon$ de media cero y varianza $\noise^2=0.04$. Un
 procedimiento se ajusta con una muestra de entrenamiento $\data$ y predice
-$\modelh_{\data}(x_0)$ en $x_0$. Supón que solo hay cuatro muestras posibles, igualmente
-probables, y que con ellas el procedimiento predice $0.6$, $0.8$, $1.0$ y $1.2$.
+$\modelh_{\data}(x_0)$ en $x_0$. Supón que solo hay cuatro muestras de entrenamiento
+posibles, igualmente probables, y que con ellas el procedimiento predice $0.6$, $0.8$, $1.0$
+y $1.2$.
 
 Hay dos cantidades distintas, según se fije o no la muestra de entrenamiento:
 
@@ -615,9 +616,10 @@ a. Demuestra que el error del modelo fijo es
    $\bigl(\model(x_0)-\modelh_{\data}(x_0)\bigr)^2+\noise^2$ y calcúlalo para cada una de
    las cuatro muestras. ¿Por qué no es cero para la muestra que predice $1.0$, que
    coincide con la señal?
-b. Se observan cuatro respuestas nuevas en $x_0$: $1.2$, $0.8$, $1.1$ y $0.9$. Calcula el
-   error de test del modelo que predice $0.8$ y compáralo con su error del apartado a.
-   ¿Por qué no coinciden?
+b. Para evaluar el modelo que predice $0.8$ se observan cinco respuestas nuevas en $x_0$,
+   $1.2$, $0.8$, $1.1$, $0.9$ y $1.0$, que no pertenecen a ninguna muestra de
+   entrenamiento: son un conjunto de test. Calcula el error de test de ese modelo y
+   compáralo con su error del apartado a. ¿Por qué no coinciden?
 c. Calcula el error esperado del procedimiento promediando los cuatro errores del
    apartado a. Calcula después el modelo medio, el sesgo al cuadrado y la varianza, y
    comprueba con @eq-descomposicion que su suma más $\noise^2$ da el mismo valor.
