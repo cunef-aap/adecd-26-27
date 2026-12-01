@@ -287,10 +287,6 @@ b. Con dos muestras y dos puntos,
    la señal vale $(1,0)$ en la rejilla y $\noise=0.2$. Calcula `modelo_medio`, `sesgo2`,
    `varianza` y `riesgo_esperado`.
 c. ¿Qué calcularía `P.mean(axis=1)`? ¿Por qué no sirve como modelo medio?
-d. `modelo_medio` promedia solo $R$ predicciones, y en cada punto su varianza es la de una
-   predicción dividida por $R$. Con la varianza $3.11$ del grado 9 del capítulo, ¿cuánto
-   añade aproximadamente ese error al sesgo al cuadrado estimado con $R=2000$? ¿Y con
-   $R=20$?
 :::
 
 ::: {#exr-h6-errores}
