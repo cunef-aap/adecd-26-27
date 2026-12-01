@@ -262,9 +262,6 @@ b. Calcula el punto que minimiza $\Riskh$ en el círculo $w_1^2+w_2^2\leq1$. Pis
 c. En el rombo $\abs{w_1}+\abs{w_2}\leq1$, comprueba que el vértice $(1,0)$ está más cerca
    de $(2.4,0.7)$ que cualquier otro punto de los dos lados que salen de él,
    $(1-s,s)$ y $(1-s,-s)$ con $0<s\leq1$. Admite que los otros dos lados están más lejos.
-d. El ajuste lasso con cierto $\reg$ cumple $\abs{\hat w_1}+\abs{\hat w_2}=1$, y el ajuste
-   ridge con otro $\reg$, $\hat w_1^2+\hat w_2^2=1$. Da los dos ajustes con ayuda
-   de @prp-penalizacion-restriccion. ¿Por qué el lasso anula un coeficiente y ridge no?
 :::
 
 ## Leer y completar código
