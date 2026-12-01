@@ -245,8 +245,8 @@ c. Demuestra que, con estas columnas, el riesgo penalizado de ridge es, salvo un
    $\sum_j\bigl((1+\reg)w_j^2-2c_jw_j\bigr)$. Deduce que $\hat w_j=c_j/(1+\reg)$ y
    calcula el ajuste con $\reg=1$.
 d. Con estas columnas, el lasso da $(0,0.5)$ con $\reg=2$ y $(0,0)$ con $\reg=4$. ¿Qué
-   variable descarta primero y por qué tiene sentido que sea esa? ¿Para qué valores de
-   $\reg$ conserva ridge las dos variables?
+   variable descarta primero? ¿Para qué valores de $\reg$ conserva ridge las dos
+   variables?
 :::
 
 ::: {#exr-h6-geometria}
