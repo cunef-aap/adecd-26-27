@@ -90,7 +90,11 @@ capítulo autónomo de álgebra matricial, GLM como capítulo, inferencia sobre 
 intervalos conformes, teoría avanzada de optimización, ensambles y doble descenso como
 materia evaluable.
 
-## Los nueve capítulos
+## Los seis capítulos
+
+Los capítulos 7 (regularización), 8 (selección de variables y reducción de dimensión) y 9
+(árboles) del plan inicial se eliminaron el 15 de noviembre de 2026: la regularización pasó al
+capítulo 6 y el resto quedó fuera del curso. Sus fichas están en el historial de Git.
 
 Secuencia: formular una distribución generadora, aprender una señal, evaluar fuera de
 muestra, preparar datos sin fugas, aumentar y controlar la complejidad, comparar métodos
@@ -400,6 +404,33 @@ repartir siempre por grupos sin decir de qué depende.
 
 ### 6 · Complejidad, sesgo y varianza  (2 semanas) · escrito, con hoja 6 y solucionario
 
+**Desde el 15 de noviembre de 2026 absorbe el capítulo 7**, a petición del autor, con el título
+"Complejidad y regularización". Lo que sigue en esta ficha describe la versión anterior; la
+vigente tiene seis secciones: introducción (recta frente a la señal simulada) · modelos
+lineales en características, con polinomios e interacciones · sesgo, varianza y ruido · elegir
+el grado con validación cruzada y 1EE · regularización (ridge con un coeficiente, ridge
+matricial, escala de las columnas, lasso) · elegir la penalización con validación cruzada.
+**Exigibles**: las demostraciones de `lem-riesgo-modelo-fijo` (suelo de ruido),
+`prp-todo-sirve`, `thm-descomposicion` (en un punto), `cor-ridge-sesgo-varianza` y
+`prp-penalizacion-restriccion`; la de `prp-ridge-un-coeficiente` es el ejercicio
+`exr-ridge-pendiente`. **No exigibles**, plegadas: la de `prp-ridge-matricial` y
+`eq-descomposicion-global`. Por decisión del autor (To Do del 15 nov) no hay fórmula del lasso
+con una variable ni doble descenso, y ridge se comprueba con `scikit-learn`, no con PyTorch.
+**Convención de escala**: el riesgo penalizado lleva el $1/\nobs$ del curso, así que
+`Ridge(alpha=n * lam)` y `Lasso(alpha=lam / 2)`; con una variable estandarizada,
+$\hat w_{\reg}=\hat w_{\mathrm{OLS}}/(1+\reg)$ y el lasso es el umbral suave en $\reg/2$.
+**Pipeline**: se estandariza $x$ antes de `PolynomialFeatures`, porque sin ello
+`LinearRegression` trunca el rango del grado 9 y da 0.0743 en lugar del riesgo exacto 0.0793;
+ridge añade un segundo `StandardScaler` después de las potencias.
+**Caso real**: `prostate.data` con grado 2 (44 columnas): mínimos cuadrados da CV 19.18; ridge
+elige $\reg=1.78$ por 1EE (test $0.6103\pm0.2323$, nulo $1.0567$); el lineal sigue siendo
+preferible por CV (0.6144). El lasso por 1EE conserva `lcavol`, `lweight` y `svi`.
+**Cierre**: es el último capítulo. Termina con `## Cierre del curso`: tabla del procedimiento
+completo por capítulos y tres extensiones fuera del curso (selección y componentes
+principales, árboles y conjuntos, clasificación en G249), con remisión a ESL.
+**Geometría del lasso**: `prp-penalizacion-restriccion` (ajuste penalizado = restringido,
+exigible) y `fig-geometria-penalizacion`, rombo frente a círculo, generada con código.
+
 *Subtítulo del stub*: Aprender curvas y entender lo que cuestan.
 
 **Es la fusión de los antiguos capítulos 6 y 7.** El motivo es que los dos contaban el mismo
@@ -490,79 +521,6 @@ dentro del ruido y el capítulo lo dice.
 
 ---
 
-### 7 · Regularización  (1 semana) · semana 13
-
-*Subtítulo del stub*: Controlar la complejidad mediante penalizaciones.
-
-**Pregunta**: ¿cómo restringimos modelos flexibles?
-**Secciones (6)**: del riesgo empírico al riesgo penalizado · ridge · lasso · el parámetro de
-regularización · elegir lambda con validación cruzada · caso práctico.
-**Recortes respecto al plan antiguo**: *por qué la escala importa* se funde con ridge, y
-*regularización y selección de variables* se cede al capítulo 8, que trata de eso.
-**Macros que estrena**: `\reg`, `\coefridge`, `\coefols`, `\pos{}`, `\softthr`.
-**Aviso obligatorio**: $\reg$ es $\lambda$ en las matemáticas y `alpha=` en scikit-learn,
-mientras que $\lr$ es $\alpha$. Hay que declararlo en el texto.
-**Fuente**: `06-regularization.qmd:399-643`. Reutilizables la figura de la geometría de las
-penalizaciones (círculos frente a rombo, con el minimizador cayendo sobre un eje) y las dos
-figuras con trayectorias de coeficientes. **Hay que sustituir su validación única por
-validación cruzada**, para ser coherente con el capítulo 4, y excluir el intercepto de la
-penalización como él hace. El caso bikeshare de `:644-917` se cede a la guía del proyecto.
-**Datos**: `prostate.data`, que es el caso canónico para ridge y lasso.
-**Aviso de calendario**: la semana 13 es la de la entrega y defensa del proyecto.
-**Deja abierto**: la penalización controla la complejidad y de paso anula coeficientes, pero
-no hemos decidido qué variables conservar o construir.
-
----
-
-### 8 · Selección de variables y reducción de dimensión  (1 semana) · semana 14
-
-*Subtítulo del stub*: Elegir o construir representaciones de menor dimensión.
-
-**Pregunta**: ¿qué variables conservamos o construimos?
-**Secciones fijadas por el stub**: dos objetivos diferentes · estrategias de selección de
-variables · componentes principales · varianza explicada y número de componentes · escalado y
-fuga de información · regresión sobre componentes principales · qué se gana y qué se pierde.
-**Recibe del capítulo 7**: qué selección produce el lasso, cuándo es inestable y por qué cero
-no equivale a irrelevancia.
-**Aviso conceptual del stub**: la varianza explicada describe $\X$ y no garantiza capacidad
-predictiva sobre $\yv$. Evitar presentar PCA como limpieza universal.
-**Fuente**: **PCA se escribe de cero**. Chodrow no lo trata. Apoyo bibliográfico: Deisenroth,
-Faisal y Ong, y ESL capítulo 14.
-**Nivel**: motivación geométrica primero, centrado y producto matriz por vector, y SVD solo lo
-imprescindible. El repaso de álgebra **no** tiene SVD; si se necesita, hay que añadirlo allí.
-**Datos**: `prostate.data` para la selección con pocas variables y `airbnb_madrid.csv` para la
-dimensión alta que aparece al codificar las categóricas.
-**Aviso de calendario**: la S3 de la semana 14 es el segundo taller de agentes, así que este
-capítulo se queda sin laboratorio propio. Su parte práctica tiene que caber en la S2 o en el
-trabajo autónomo.
-**Deja abierto**: todos los modelos vistos son una fórmula global sobre alguna representación;
-falta ver qué ocurre cuando la señal tiene umbrales e interacciones.
-
----
-
-### 9 · Árboles de regresión  (1 semana) · semana 15, compartida con el repaso
-
-*Subtítulo del stub*: Predicción mediante particiones y reglas.
-
-**Pregunta**: ¿cómo aprendemos reglas en lugar de una fórmula global?
-**Secciones fijadas por el stub**: de una fórmula global a reglas locales · predicción dentro
-de una hoja · elegir una división · construcción voraz del árbol · controlar la complejidad ·
-seleccionar el árbol con validación · modelos lineales y árboles aprenden señales distintas ·
-más allá de un árbol.
-**Debe quedar demostrado**: que la media minimiza el error cuadrático dentro de cada región.
-Es una demostración de tres líneas y es el resultado evaluable del capítulo.
-**Cálculo a mano**: elegir la primera división de un conjunto pequeño, para el bloque C.
-**Fuera de alcance declarado**: bagging, bosques aleatorios y boosting se mencionan en un mapa
-breve y no se desarrollan.
-**Fuente**: **nada**. Chodrow excluye árboles explícitamente en su `index.qmd`. ESL capítulo 9
-e ISLR capítulo 8.
-**Datos**: `airbnb_madrid.csv`, donde hay umbrales e interacciones naturales, más una tabla de
-seis u ocho filas para el cálculo a mano del bloque C.
-**Aviso de calendario**: comparte la semana 15 con el simulacro del examen final, así que es
-el capítulo más corto del curso. El mapa ya pedía "árbol de regresión breve".
-
----
-
 ### `curso/colab.qmd` · primera sesión, antes del capítulo 1
 
 No es un capítulo. Es el anexo de herramienta, escrito en agosto de 2026 porque los alumnos
@@ -584,24 +542,11 @@ párrafo inicial de "Qué se espera del código".
 
 ---
 
-### `curso/proyecto.qmd` · sin semana asignada
+### Proyecto
 
-No es un capítulo. Es la guía del proyecto (semanas 10 a 13, 20 % de la nota) y el cierre del
-curso, y se usa en el repaso de la semana 15. Era el antiguo capítulo 11.
-
-**Contenido**: formular el problema antes de abrir los datos · auditar los datos y fijar el
-protocolo · construir candidatos reproducibles · comparar sin utilizar el test · reajustar y
-evaluar una sola vez · analizar los errores · comunicar y reproducir · agentes de IA como
-ayuda de implementación · estado del arte y qué queda fuera.
-**No introduce materia nueva.** Encadena sobre un caso propio las decisiones que los capítulos
-han tomado de una en una, y es el índice del informe que hay que entregar.
-**Epígrafes oficiales que cubre**, y esto hay que mantenerlo cierto en
-la trazabilidad retirada: "T1 · Estado del arte", "T4 · Casos de uso y aplicaciones" y el
-complemento sobre agentes de IA, este último junto con los talleres de las semanas 9 y 14 y
-la política de uso de IA, retirada del repositorio.
-**Fuente**: el caso bikeshare de `06-regularization.qmd:644-917`, cedido por el capítulo de
-regularización, sirve de esqueleto, con dos correcciones obligatorias: quitar la fuga del
-`get_dummies` previo a la partición y sustituir la validación única por validación cruzada.
+No es un capítulo ni una página del libro. El enunciado vigente está en `evaluacion/proyecto.qmd`,
+con la organización privada en `evaluacion/proyecto-interno.qmd`. El antiguo `curso/proyecto.qmd`
+se retiró el 3 de diciembre de 2026.
 
 ---
 

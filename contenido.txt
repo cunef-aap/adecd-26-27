@@ -39,20 +39,10 @@ problemas/hoja-05.qmd
 problemas/hoja-06.qmd
 - problemas/hoja-06-soluciones.qmd
 
-[Banco de ejercicios]
-- banco/index.qmd
-- banco/cap-01.qmd
-- banco/cap-02.qmd
-- banco/cap-03.qmd
-- banco/cap-04.qmd
-- banco/cap-05.qmd
-- banco/cap-06.qmd
-
 {apéndices}
 curso/colab.qmd
 curso/clases-python.qmd
 curso/evaluacion.qmd
-- curso/proyecto.qmd
 curso/algebra.qmd
 curso/probabilidad.qmd
 - curso/glosario.qmd

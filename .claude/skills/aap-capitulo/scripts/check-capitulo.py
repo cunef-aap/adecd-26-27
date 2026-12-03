@@ -245,7 +245,7 @@ def revisa(ruta: Path, definidas: set[str], etiquetas: set[str]) -> tuple[int, i
         for j, l in enumerate(cuerpo):
             if "#---" in l and not re.match(r"^\s*#---\s*$", l):
                 error(inicio + j + 1,
-                      "la cadena #--- aparece a mitad de linea: strip-code.lua no esta "
+                      "la cadena #--- aparece a mitad de linea: strip-delims.lua no esta "
                       "anclado y se comera codigo del cuaderno sin avisar")
 
     # 3 bis. Divs emparejados. Un `:::` de mas o de menos no da error de render:

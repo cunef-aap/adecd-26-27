@@ -146,11 +146,11 @@ borraría en silencio el código de un capítulo entero.
 ## Estructura
 
 ```
-capitulos/     los 11 capítulos (+ style.py, figuras)
+capitulos/     los 6 capítulos (+ style.py)
 problemas/     hojas para las sesiones de lápiz y papel
-evaluacion/    parcial, simulacro, banco de preguntas, proyecto
+evaluacion/    parcial, examen final, proyecto
 curso/         evaluación, anexos (Colab, clases de Python, álgebra, probabilidad),
-               proyecto, glosario
+               glosario
 assets/        _macros.tex (contrato de notación), estilos, fuentes, logo
 scripts/       filtros Lua + utilidades de construcción
 datos/         conjuntos de datos espejados, con PROCEDENCIA.md

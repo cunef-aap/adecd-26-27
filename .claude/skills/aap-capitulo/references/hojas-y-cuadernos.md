@@ -2,11 +2,11 @@
 
 ## Estado actual
 
-`problemas/` **está publicado**: el índice, las hojas 1 y 2 con sus solucionarios, y los
-nueve esqueletos de las hojas 3 a 11. `evaluacion/` sigue fuera del libro, con el banco y
-los ejercicios tipo examen escritos contra la estructura antigua de dieciséis capítulos y
-con referencias cruzadas rotas. Al reescribir ese material hay que renumerarlo y comprobar
-que todo `@...` resuelve.
+`problemas/` publica las hojas 1 a 6; sus solucionarios son privados. Los exámenes vigentes
+son `evaluacion/parcial-01-propuesta.qmd` y `evaluacion/final-ordinaria.qmd`, cada uno con
+su solucionario. El banco por capítulos y los antiguos ejercicios tipo examen, escritos
+contra una estructura de dieciséis capítulos, se retiraron el 3 de diciembre de 2026 a
+`../trash/limpieza-2026-12-03/`.
 
 **Todo lo que se enlace tiene que estar listado en `_quarto.yml`.** Un fichero enlazado y no
 listado no se renderiza: Quarto lo copia como `.qmd` al directorio de salida y el enlace
@@ -109,60 +109,18 @@ Huecos marcados con `...` y un comentario numerado al final de la línea. La sol
 bloque completo y añade al menos un apartado que pida razonar sobre el diseño, no solo
 rellenar.
 
-## Ejercicio tipo examen
+## Exámenes
 
-`evaluacion/ejercicios-tipo-examen.qmd` agrupa los ejercicios por bloque
-(`## Bloque A · Conceptuales`, y así hasta D). Formato de cada uno:
+El modelo es el parcial y el final de `evaluacion/`. El enunciado lleva cada ejercicio en
+un `::: {#exr-...}` con su puntuación total en negrita y la de cada apartado al final del
+apartado. El solucionario, en un fichero aparte con el sufijo `-soluciones`, empieza con una
+tabla de diseño (contenido, tema, puntos, minutos y hoja de referencia) y da, después de cada
+`::: {.sol}`, unos **Criterios de corrección** con el reparto de puntos por resultado.
+Los PDF se generan con `evaluacion/impresion-parcial-01/genera.py` y
+`evaluacion/impresion-final/genera.py`, con `--soluciones` para la copia del profesor.
 
-    ### Título descriptivo
-
-    *Capítulo K · N minutos · @thm-..., @def-..., @cor-...*
-
-    Enunciado en prosa.
-
-    ::: {.sol}
-    Solución completa, citando los resultados con @.
-    :::
-
-    ::: {.callout-note appearance="simple" collapse="true"}
-    ## Rúbrica
-
-    Aprueba quien ...
-
-    Sube a la nota máxima quien ...
-
-    No puntúa ...
-    :::
-
-La línea de metadatos en cursiva es obligatoria: capítulo, minutos y la lista de resultados
-que el ejercicio evalúa. La rúbrica siempre en tres tramos, con esos tres verbos.
-
-`evaluacion/banco.md` lleva una línea por pregunta con etiqueta `` `[capN][A|B|C|D]` ``.
-Las etiquetas actuales usan la numeración antigua y hay que rehacerlas.
-
-## Índice de resultados
-
-El bloque B sale de los resultados que los capítulos demuestran, y de ningún
-otro sitio. Al escribir un capítulo hay que **añadir sus resultados a ese índice**, con las
-columnas `Resultado | Se demuestra | Depende de`.
-
-Dos avisos comprobados sobre el estado actual:
-
-1. El fichero no está listado en `_quarto.yml`, aunque lo enlazan `problemas/index.qmd` y
-   `evaluacion/parcial-01.qmd`.
-2. Promete en prosa ocho resultados que no existen como entornos en los capítulos. Seis
-   están ya citados desde las hojas o desde los ejercicios de examen, y por tanto son
-   referencias rotas hoy: `def-senal-ruido`, `def-errores`, `def-sobreajuste`,
-   `thm-interpolacion`, `lem-media-optima` y `prp-laplace-mae`. Los otros dos,
-   `cor-senal-media` y `cor-ruido-objetivo`, son nombres propuestos a partir de la prosa del
-   índice: no aparecen en ningún fichero del repositorio y nadie los cita todavía. Al
-   revisar los capítulos 1 y 2 hay que escribirlos o retirarlos del índice.
-3. Sus números de capítulo son los de la **estructura antigua de dieciséis capítulos**.
-   Antes de fiarse de una fila hay que traducirla a la estructura de nueve.
-
-Las filas del índice se nombran hoy en prosa ("Teo. interpolación exacta"), no con la
-etiqueta del entorno, así que no hay forma mecánica de casarlas. Al añadir filas nuevas,
-poner la etiqueta entre paréntesis.
+El bloque B sale de los resultados que los capítulos demuestran como exigibles; las
+demostraciones plegadas como no exigibles no se piden.
 
 ## Los cuadernos van completos
 

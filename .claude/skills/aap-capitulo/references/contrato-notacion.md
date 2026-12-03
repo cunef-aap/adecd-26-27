@@ -91,7 +91,7 @@ cuál.
 | `\defeq` | $\coloneqq$ | |
 
 La colisión entre `\lr` ($\alpha$ en las matemáticas) y `alpha=` de scikit-learn ($\lambda$
-en las matemáticas) hay que declararla explícitamente en los capítulos 7 y 8, que son donde
+en las matemáticas) hay que declararla explícitamente en el capítulo 6, que es donde
 aparecen juntos. Es un error frecuente y es material de bloque D.
 
 ## Cálculo

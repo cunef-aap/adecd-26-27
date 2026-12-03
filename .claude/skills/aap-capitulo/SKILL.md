@@ -5,18 +5,17 @@ description: Escribir, revisar, reordenar o ampliar material del libro "Aprendiz
 
 # El modelo editorial de aap-cunef
 
-`PLAN_CURSO.md:8` fija que **el capítulo 1 es el modelo editorial**. Esta skill extrae ese
-modelo de `capitulos/01-senal-ruido.qmd` y `capitulos/02-aprender-minimizando.qmd`, que son
-los dos únicos capítulos escritos, para que los nueve restantes salgan con la misma
-factura.
+`PLAN_CURSO.md:8` fija que **el capítulo 1 es el modelo editorial**. Esta skill extrae su
+arquitectura y la mecánica común del curso. No toma su redacción como una plantilla ni
+impone una voz distinta de la del autor.
 
 ## Qué cubre esta skill y qué no
 
-Esta skill **no** describe la voz. La voz la fija `write-roinaveiro-es`, que hay que cargar
-siempre junto a esta: prosa neutra, sin lenguaje publicitario, nosotros en la exposición y
-tú en los enunciados, cero rayas largas, cero comillas latinas, cero emoji y ningún
-tratamiento de cortesía.
-Esas reglas las verifica `scripts/check-estilo.py` y **abortan el render**.
+Esta skill **no** describe la voz. Al escribir o revisar prosa, carga además
+`write-roinaveiro-es`. La petición actual del autor, sus correcciones y el texto local ya
+aceptado prevalecen sobre cualquier regla de estilo. `scripts/check-estilo.py` comprueba
+algunas convenciones mecánicas, pero pasar ese control no demuestra que el texto tenga la
+voz del autor.
 
 Lo que aporta esta skill es lo demás: cómo se ordena un capítulo, qué se define, qué se
 demuestra, qué figura va antes de qué fórmula, qué macro se usa para cada símbolo, cómo se
