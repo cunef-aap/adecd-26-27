@@ -8,6 +8,9 @@ profile:
 book:
   title: "Aprendizaje Automático: Predicción"
   subtitle: "G244 · Doble Grado ADE + Ciencia de Datos · CUNEF Universidad"
+  author: "Roi Naveiro"
+  page-footer:
+    center: "Roi Naveiro · Departamento de Métodos Cuantitativos · CUNEF Universidad"
   # Cada perfil declara su lista; no poner chapters/appendices en esta base.
 format:
   html:

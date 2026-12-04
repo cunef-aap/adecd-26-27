@@ -450,7 +450,7 @@ window.Quarto = {
 \mathop{\mathrm{rank}}\mathbf{X}= (\text{número de columnas}) - \dim \mathop{\mathrm{null}}(\mathbf{X}).
 \]</span></p>
 <p>Con una matriz pequeña se hace a mano: se buscan las combinaciones que dan el vector cero y se cuentan. Con una matriz de datos se pide al ordenador, que lo obtiene contando cuántas direcciones sobreviven a una descomposición numérica:</p>
-<div id="48a4341e" class="cell" data-execution_count="1">
+<div id="c3c07f21" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>torch.linalg.matrix_rank(X)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>En la práctica esto se usa como diagnóstico: si el rango sale menor que el número de columnas, hay una columna redundante y <span class="math inline">\(\mathbf{X}^{\mathsf{T}}\mathbf{X}\)</span> no se puede invertir.</p>
@@ -478,7 +478,7 @@ window.Quarto = {
 \mathbf{b}\)</span> tiene solución única. Formalmente se escribe <span class="math inline">\(\mathbf{z} =
 \mathbf{A}^{-1}\mathbf{b}\)</span>, pero <strong>en el ordenador nunca se calcula la inversa</strong>: se resuelve el sistema directamente, que es más rápido y numéricamente más estable.</p>
 <p>Cuando el sistema no es cuadrado, que es el caso de una matriz de datos con más filas que columnas, en general no hay ninguna <span class="math inline">\(\mathbf{z}\)</span> que cumpla todas las ecuaciones a la vez. Entonces se busca la que menos se equivoca: la que minimiza <span class="math inline">\(\left\lVert \mathbf{X}\mathbf{z}-\mathbf{y} \right\rVert^2\)</span>. Eso es <strong>mínimos cuadrados</strong>, y es la operación central del capítulo 3. <code>torch.linalg.lstsq(X, y)</code> la resuelve, y devuelve un objeto con varios campos, de los que el que interesa es <code>.solution</code>:</p>
-<div id="70621e48" class="cell" data-execution_count="2">
+<div id="ab80d6dd" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>coeficientes <span class="op">=</span> torch.linalg.lstsq(X, y).solution</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>No hay que confundirla con <code>solve</code>: <code>solve</code> exige una matriz cuadrada de rango completo y resuelve el sistema exactamente; <code>lstsq</code> admite matrices rectangulares y devuelve el mejor ajuste posible.</p>
@@ -1039,6 +1039,19 @@ anterior. -->
   </div>
 </nav>
 </div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Roi Naveiro · Departamento de Métodos Cuantitativos · CUNEF Universidad</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
 
 
 
