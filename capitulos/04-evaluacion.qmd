@@ -856,26 +856,45 @@ verdadero de @def-riesgo-verdadero.
 
 Lo ideal sería elegir el menor $\Riskproc{\ntrain}$, pero no conocemos $P^\star$
 ni disponemos de muestras nuevas ilimitadas. La validación lo aproxima con nuestros
-datos. El ejercicio siguiente precisa qué estima antes de seleccionar: el riesgo
-esperado a tamaño $\ntrain-\nval$, no a tamaño completo.
+datos. Antes de seleccionar, estima el riesgo esperado a tamaño $\ntrain-\nval$, no a
+tamaño completo.
 
-::: {#exr-validacion-insesgada}
-## La validación simple es insesgada
+Sea $\Dtrain$ una muestra de $\ntrain$ extracciones independientes de $P^\star$, repartida
+**al azar y sin mirar los datos** en $\Dajuste$, con $\ntrain-\nval$ observaciones, y
+$\Dval$, con $\nval$. El procedimiento $m$ recibe $\Dajuste$ y devuelve
+$\modelh^{(m)}_{\Dajuste}$, que se evalúa sobre $\Dval$. Entonces
 
-Sea $\Dtrain$ una muestra de $\ntrain$ extracciones independientes de $P^\star$, repartida **al
-azar y sin mirar los datos** en $\Dajuste$, con $\ntrain-\nval$ observaciones, y $\Dval$, con
-$\nval$. El procedimiento $m$ recibe $\Dajuste$ y devuelve $\modelh^{(m)}_{\Dajuste}$, que se
-mide sobre $\Dval$.
+$$
+\Esub{\Dtrain}{\Riskh_{\Dval}\bigl(\modelh^{(m)}_{\Dajuste}\bigr)}
+=\Riskproc{\ntrain-\nval}^{(m)} .
+$$
 
-a. **Razona** que, fijado $\Dajuste$, el modelo es un objeto fijo y las observaciones de $\Dval$
-   le son ajenas, de modo que @thm-test-insesgado se aplica tomando $\Dval$ como muestra de
-   evaluación, y **escribe** la esperanza condicional que resulta.
-b. **Toma** esperanzas sobre $\Dajuste$ y **concluye**, con @def-riesgo-procedimiento, que
-   $\Esub{\Dtrain}{\Riskh_{\Dval}(\modelh^{(m)}_{\Dajuste})}
-   =\Riskproc{\ntrain-\nval}^{(m)}$.
-c. **Di** qué paso deja de valer si el reparto se hace mirando los datos, por ejemplo enviando
-   a $\Dval$ las observaciones peor predichas por un ajuste previo.
-:::
+La demostración tiene dos pasos. Primero fijamos $\Dajuste$. El modelo
+$\modelh^{(m)}_{\Dajuste}$ es entonces un objeto fijo, y las observaciones de $\Dval$ son
+extracciones independientes de $P^\star$ que no han intervenido en su ajuste, porque el
+reparto no depende de los datos. Con $\Dval$ como muestra de evaluación, el
+resultado de @thm-test-insesgado da
+
+$$
+\Esub{\Dval}{\Riskh_{\Dval}\bigl(\modelh^{(m)}_{\Dajuste}\bigr)\given\Dajuste}
+=\Risk\bigl(\modelh^{(m)}_{\Dajuste}\bigr).
+$$
+
+Después promediamos sobre $\Dajuste$, que es una muestra de $\ntrain-\nval$ extracciones
+independientes de $P^\star$. Por la ley de la esperanza total (@lem-esperanza-total)
+y @def-riesgo-procedimiento,
+
+$$
+\Esub{\Dtrain}{\Riskh_{\Dval}\bigl(\modelh^{(m)}_{\Dajuste}\bigr)}
+=\Esub{\Dajuste}{\Risk\bigl(\modelh^{(m)}_{\Dajuste}\bigr)}
+=\Riskproc{\ntrain-\nval}^{(m)} .
+$$
+
+El primer paso necesita que el reparto no mire los datos. Si, por ejemplo, se envían a
+$\Dval$ las observaciones peor predichas por un ajuste previo, las observaciones de
+validación dejan de ser extracciones independientes de $P^\star$: son las más difíciles,
+y su error medio ya no tiene como esperanza el riesgo verdadero del modelo. La
+estimación tenderá a ser pesimista.
 
 ::::
 
@@ -950,24 +969,46 @@ el modelo resultante con el que queda. La estimación es la media de las cinco e
 
 :::: {.callout-note collapse="true" title="Ampliación no exigible: qué riesgo aproxima CV"}
 CV promedia evaluaciones de $K$ modelos distintos. Con bloques iguales, todos se ajustan
-con $\ntrain(K-1)/K$ observaciones: aproxima el riesgo esperado del procedimiento a
-ese tamaño, no el riesgo del modelo final. Lo justificamos como en @exr-validacion-insesgada.
+con $n_a=\ntrain(K-1)/K$ observaciones: aproxima el riesgo esperado del procedimiento a
+ese tamaño, no el riesgo del modelo final. Lo justificamos con el resultado de la
+validación simple de la ampliación anterior.
 
-::: {#exr-cv-insesgada}
-## Qué estima exactamente la validación cruzada (opcional)
+Repartimos $\Dtrain$ al azar en $K$ bloques del mismo tamaño. En la vuelta $k$, el bloque
+$\fold{k}$ hace de $\Dval$ y los otros $K-1$, con $n_a$ observaciones, de $\Dajuste$. El
+reparto no mira los datos, así que el resultado de la validación simple se aplica a cada
+vuelta:
 
-Con las hipótesis de @exr-validacion-insesgada, reparte $\Dtrain$ al azar en $K$ bloques del
-mismo tamaño y llama $n_a=\ntrain(K-1)/K$ al número de observaciones de cada conjunto de ajuste.
+$$
+\Esub{\Dtrain}{\Riskh_{\fold{k}}}=\Riskproc{n_a}^{(m)},\qquad k=1,\ldots,K.
+$$
 
-a. **Aplica** el apartado b de @exr-validacion-insesgada a un bloque cualquiera $\fold{k}$ y
-   **deduce** que $\Esub{\Dtrain}{\Riskh_{\fold{k}}}=\Riskproc{n_a}^{(m)}$ para todo $k$.
-b. **Concluye** que $\Esub{\Dtrain}{\CV}=\Riskproc{n_a}^{(m)}$ y **di** qué propiedad de la
-   esperanza usas. **Observa** que no hace falta que los $K$ riesgos sean independientes.
-c. Con $\ntrain=67$ y $K=5$ los bloques no pueden ser iguales, y los ajustes usan 53 o 54
-   observaciones. **Di** de qué es media entonces $\Esub{\Dtrain}{\CV}$.
-d. **Explica** por qué nada de esto dice que $\CV$ sea insesgada para $\Riskproc{\ntrain}$, ni
-   para el riesgo verdadero del modelo concreto que se acabará entregando.
-:::
+Por la linealidad de la esperanza,
+
+$$
+\Esub{\Dtrain}{\CV}=\frac{1}{K}\sum_{k=1}^{K}\Esub{\Dtrain}{\Riskh_{\fold{k}}}
+=\Riskproc{n_a}^{(m)} .
+$$
+
+La linealidad no exige independencia. Los $K$ riesgos no son independientes, porque
+comparten observaciones de ajuste, pero la esperanza de su media sigue siendo la media de
+sus esperanzas.
+
+Con $\ntrain=67$ y $K=5$ los bloques no pueden ser iguales: dos tienen 14 observaciones y
+tres, 13. Los ajustes usan entonces 53 observaciones en dos vueltas y 54 en tres, y el
+mismo argumento da
+
+$$
+\Esub{\Dtrain}{\CV}=\frac{1}{5}\Bigl(2\,\Riskproc{53}^{(m)}+3\,\Riskproc{54}^{(m)}\Bigr),
+$$
+
+una media de los riesgos esperados a esos dos tamaños.
+
+Nada de esto dice que $\CV$ sea insesgada para $\Riskproc{\ntrain}^{(m)}$: los ajustes
+usan menos de $\ntrain$ observaciones y, si el procedimiento mejora con más datos,
+$\Riskproc{n_a}^{(m)}$ es mayor que $\Riskproc{\ntrain}^{(m)}$. Tampoco dice que sea
+insesgada para el riesgo verdadero del modelo que se entrega, ajustado con las $\ntrain$
+observaciones: ese riesgo depende de la muestra concreta, y el resultado solo habla del
+promedio sobre muestras.
 ::::
 
 El reparto tiene un compromiso: con 67 observaciones de train, pasar de 53 a 60 para
@@ -1449,7 +1490,8 @@ identidad siempre vale, aunque la covarianza no tiene por qué ser positiva.
 
 **3. Qué cambia en CV.** Ahora no mantenemos fijos los modelos: repetimos el ajuste.
 Con bloques del mismo tamaño, cada ajuste usa $n_a=\ntrain(K-1)/K$ observaciones.
-Por @exr-cv-insesgada y la linealidad de la esperanza,
+Por el resultado de la ampliación sobre qué riesgo aproxima CV y la linealidad de
+la esperanza,
 
 $$
 \Esub{\Dtrain}{\bar d}

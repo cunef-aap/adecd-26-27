@@ -165,7 +165,7 @@ reproducible, `sec-protocolo` · más los ejercicios.
 fraccionar $\Dtrain$ → validación simple, `def-particiones` y `fig-particiones` → ¿por qué no
 entregar el modelo ya ajustado? → el reajuste con todo $\Dtrain$ → **de ahí** sale que el modelo
 evaluado no es el entregado, y de ahí que lo que se compara son procedimientos, con
-`def-riesgo-procedimiento` → qué estima la validación simple, con `exr-validacion-insesgada` → el
+`def-riesgo-procedimiento` → qué estima la validación simple, con su demostración en la ampliación → el
 ideal con $P^\star$ conocida. **El riesgo del procedimiento tiene que aparecer empujado por el
 reajuste, no antes.** En agosto de 2026 se probó a subirlo delante de la validación simple, para
 resolver el To Do que pide poner el caso ideal primero, y él lo rechazó: "antes el riesgo del
